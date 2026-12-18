@@ -409,3 +409,48 @@ body:has(header > .search-expanded) .application-main {
 .BtnGroup-parent {
   margin-right: 3px !important;
 }
+
+/* gh-repository-surfaces $ Add transparent hierarchy to repository files */
+[class*="DirectoryContent-module_"][class*="_Box_3"].bgColor-muted,
+[class*="BranchInfoBar-module_"][class*="_BranchInfoBarContainer"],
+[class*="OverviewRepoFiles-module_"][class*="_Box_3"] {
+  background: rgb(0 0 0 / 55%) !important;
+  border: none !important;
+}
+
+[class*="DirectoryContent-module_"][class*="_Box_3"].bgColor-muted {
+  border-radius: 6px 6px 0 0 !important;
+}
+
+table[class*="DirectoryContent-module_"][class*="_OverviewTable"] {
+  border-radius: 0 0 7px 7px !important;
+}
+
+[class*="OverviewRepoFiles-module_"][class*="_Box_1"] {
+  background: rgb(0 0 0 / 33.3%) !important;
+  border: none !important;
+  border-radius: 6px !important;
+}
+
+[class*="OverviewRepoFiles-module_"][class*="_Box_2"] {
+  border: none !important;
+}
+
+[class*="BranchInfoBar-module_"][class*="_BranchInfoBarContainer"] button,
+button.overview-ref-selector,
+button[aria-label^="Pin "],
+button[aria-label^="Unpin "],
+button[aria-label^="Watch:"],
+[data-testid="fork-button"],
+[data-testid="star-button"],
+[data-testid="fork-dropdown-button"],
+[data-testid="star-dropdown-button"],
+button[aria-label="Add file"] {
+  background: rgb(0 0 0 / 55%) !important;
+  border: none !important;
+}
+
+button[data-variant="primary"]:has(.octicon-code) {
+  background: rgb(35 134 54 / 85%) !important;
+  border: none !important;
+}
