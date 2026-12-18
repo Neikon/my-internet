@@ -519,3 +519,45 @@ ul:has(> li > button[data-telemetry-action="shared.list_view.select_comfortable_
   background: rgb(38 44 54 / 55%) !important;
   border: none !important;
 }
+
+/* gh-actions-runs $ Make the workflow sidebar and run list translucent */
+aside:has(nav[aria-label="Workflows"]),
+[class*="Container__"]:has(> [id$="-list-view-container"] > [id$="-list-view-metadata"] button[data-telemetry-action^="actions.workflow_runs."]) {
+  background: rgb(0 0 0 / 33.3%) !important;
+  border: none !important;
+}
+
+aside:has(nav[aria-label="Workflows"]) :is([data-component="Sidebar"], [data-component="Sidebar.Footer"]) {
+  background: transparent !important;
+}
+
+[class*="Container__"]:has(> [id$="-list-view-container"] > [id$="-list-view-metadata"] button[data-telemetry-action^="actions.workflow_runs."]) {
+  border-radius: 6px !important;
+}
+
+[id$="-list-view-metadata"]:has(button[data-telemetry-action^="actions.workflow_runs."]) {
+  background: rgb(0 0 0 / 55%) !important;
+  border: none !important;
+  border-radius: 6px 6px 0 0 !important;
+}
+
+div[class*="Box_1__"]:has(> div[class*="hasSubmit__"] input[placeholder="Search runs"]) {
+  background: rgb(0 0 0 / 55%) !important;
+  border: none !important;
+  border-radius: 6px !important;
+
+  &:focus-within {
+    outline: 2px solid var(--focus-outlineColor, #4493f8) !important;
+    outline-offset: 2px;
+  }
+
+  > div[class*="hasSubmit__"],
+  > button[data-telemetry-action="shared.filter.submit"] {
+    background: transparent !important;
+    border: none !important;
+  }
+}
+
+ul[role="list"][class*="Items__"] > li[class*="ListItem__"]:has(a[href*="/actions/runs/"]):hover {
+  background-color: rgb(0 0 0 / 33.3%) !important;
+}
