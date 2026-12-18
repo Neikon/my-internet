@@ -67,7 +67,6 @@ shreddit-comment {
 /* reddit-hover */
 [expanded="0"] #flex-left-nav-container,
 #flex-nav-buttons,
-#left-nav-drawer.rpl-dialog *,
 #hovercard {
   background-color: light-dark(#fff, #000) !important;
   border-radius: 1em !important;
@@ -110,4 +109,42 @@ shreddit-comment[depth="0"] {
 /* no ads */
 shreddit-ad-post {
   display: none !important;
+}
+
+/* reddit-search $ Make the search bar translucent */
+reddit-search-large:not(:focus-within) {
+  --color-secondary-background: transparent !important;
+  --color-neutral-background: transparent !important;
+  background-color: light-dark(rgb(255 255 255 / 55%), rgb(0 0 0 / 55%)) !important;
+  backdrop-filter: blur(8px) !important;
+  border-radius: var(--radius-full, 9999px) !important;
+}
+
+reddit-search-large:focus-within {
+  outline: 2px solid var(--color-interactive-focused, #4493f8) !important;
+  outline-offset: -2px !important;
+  border-radius: var(--radius-full, 9999px) !important;
+}
+
+/* reddit-scrollbar $ Keep the scrollbar track transparent */
+html {
+  scrollbar-color: light-dark(rgb(0 0 0 / 60%), rgb(255 255 255 / 60%)) transparent !important;
+}
+
+/* reddit-navigation-drawer $ Match the open sidebar and header */
+#left-nav-drawer.rpl-dialog::part(overlay) {
+  background-color: rgb(0 0 0 / 22%) !important;
+}
+
+#left-nav-drawer.rpl-dialog #left-sidebar,
+reddit-header-large header:has(#navbar-menu-button[aria-expanded="true"]) {
+  background-color: light-dark(rgb(255 255 255 / 55%), rgb(0 0 0 / 55%)) !important;
+  backdrop-filter: blur(8px) !important;
+  border: none !important;
+}
+
+#left-nav-drawer.rpl-dialog #left-sidebar {
+  --color-neutral-background-selected: light-dark(rgb(0 0 0 / 14%), rgb(255 255 255 / 14%)) !important;
+  --color-neutral-background-hover: light-dark(rgb(0 0 0 / 9%), rgb(255 255 255 / 9%)) !important;
+  border-radius: 0 14px 14px 0 !important;
 }
