@@ -561,3 +561,46 @@ div[class*="Box_1__"]:has(> div[class*="hasSubmit__"] input[placeholder="Search 
 ul[role="list"][class*="Items__"] > li[class*="ListItem__"]:has(a[href*="/actions/runs/"]):hover {
   background-color: rgb(0 0 0 / 33.3%) !important;
 }
+
+/* gh-projects-list $ Make the repository projects list and sidebar translucent */
+main:has([class*="projectListWrapper__"]) aside[class*="sidebar__"],
+main [class*="projectListWrapper__"] {
+  background: rgb(0 0 0 / 33.3%) !important;
+  border: none !important;
+}
+
+main [class*="projectListWrapper__"] {
+  border-radius: 6px !important;
+}
+
+main [class*="projectListWrapper__"] [class*="flexibleHeight__"] {
+  background: rgb(0 0 0 / 55%) !important;
+  border: none !important;
+  border-radius: 6px 6px 0 0 !important;
+}
+
+/* gh-insights-pulse $ Make the activity summary, sidebar and chart translucent */
+main:has([class*="summaryBox__"]) [class*="sidebar__"]:has([data-component="Sidebar"]),
+main [class*="summaryBox__"] {
+  background: rgb(0 0 0 / 33.3%) !important;
+  border: none !important;
+}
+
+main:has([class*="summaryBox__"]) [class*="sidebar__"]
+  :is([data-component="Sidebar"], [data-component="Sidebar.Footer"]) {
+  background: transparent !important;
+}
+
+main:has([class*="summaryBox__"]) [data-component="Sidebar.Footer"]
+  [data-component="Sidebar.Section"]:has([data-component="Sidebar.CollapseButton"]) {
+  border-top: none !important;
+}
+
+main:has([class*="summaryBox__"]) .highcharts-root .highcharts-background {
+  fill: rgb(0 0 0 / 33.3%) !important;
+}
+
+button[data-telemetry-action="repo.pulse.open_period_menu"] {
+  background: rgb(0 0 0 / 55%) !important;
+  border: none !important;
+}
