@@ -84,7 +84,7 @@ button[role="tab"] {
 }
 
 /* gh-no footer */
-footer:has(h2) {
+footer:has(h2):not(:focus-within) {
   opacity: 0 !important;
 }
 
@@ -93,7 +93,7 @@ footer:has(h2) {
 .feed-right-column {
   opacity: 0 !important;
   transition: all 0.3s ease-in-out !important;
-  &:hover {
+  &:is(:hover, :focus-within) {
     opacity: 1 !important;
   }
 }
@@ -314,14 +314,14 @@ a.rgh-own-conversation:hover {
   padding: 0.5em !important;
 }
 
-/* no tab text $ Make repository tabs only got icons and show text only on hover */
+/* no tab text $ Show repository tab labels on hover and keyboard focus */
 nav[aria-label="Repository"] > ul > li > a {
   span[data-component="text"] {
     opacity: 0 !important;
     width: 0em !important;
     transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.2) !important;
   }
-  &:hover {
+  &:is(:hover, :focus-visible) {
     span[data-component="text"] {
       width: 9em !important;
       opacity: 1 !important;
@@ -350,7 +350,7 @@ nav[aria-label="Repository"] > ul > li > a {
       transition: all 0.5s ease-out !important;
     }
   }
-  &:hover {
+  &:is(:hover, :focus-within) {
     .BorderGrid-cell {
       .mt-2,
       ul,
@@ -417,8 +417,8 @@ body:has(header > .search-expanded) .application-main {
 [data-testid="branch-info-bar"],
 div.bgColor-muted:has([data-testid="latest-commit"]),
 div:has(> nav[aria-label="Repository files"]),
-header[data-marketing-header] {
-  background: rgb(0 0 0 / 55%) !important;
+header[data-marketing-header][data-color-mode] {
+  background: light-dark(rgb(255 255 255 / 55%), rgb(0 0 0 / 55%)) !important;
   border: none !important;
 }
 
@@ -434,7 +434,7 @@ table[aria-labelledby="folders-and-files"] {
 
 [class*="OverviewRepoFiles-module_"][class*="_Box_1"],
 div:has(> div > div > nav[aria-label="Repository files"]) {
-  background: rgb(0 0 0 / 33.3%) !important;
+  background: light-dark(rgb(255 255 255 / 33.3%), rgb(0 0 0 / 33.3%)) !important;
   border: none !important;
   border-radius: 6px !important;
 }
@@ -457,7 +457,7 @@ button[aria-label="Add file"],
 [data-testid="notifications-sign-in-button"],
 button[data-telemetry-action="repo.overview.open_file_search"],
 [data-component="TextInput"]:has(input[aria-label="Go to file"]) {
-  background: rgb(0 0 0 / 55%) !important;
+  background: light-dark(rgb(255 255 255 / 55%), rgb(0 0 0 / 55%)) !important;
   border: none !important;
 }
 
@@ -474,12 +474,10 @@ header[data-marketing-header] [class*="bottomBorder__"] {
   border-bottom: none !important;
 }
 
-/* gh-pull-request-list $ Add transparent hierarchy to pull requests */
-a[data-component="Button"][href$="/labels"],
-a[data-component="Button"][href$="/milestones"],
-div[class*="Box_1__"]:has(> div[class*="hasSubmit__"] input#repo-pulls-dashboard-filter-input),
-ul:has(> li > button[data-telemetry-action="shared.list_view.select_comfortable_density"]) {
-  background: rgb(0 0 0 / 55%) !important;
+/* gh-pull-request-list $ Add transparent hierarchy to pull requests and issues */
+body:has(#repo-pulls-dashboard-filter-input) a[data-component="Button"]:is([href$="/labels"], [href$="/milestones"]),
+body:has(#repo-pulls-dashboard-filter-input) ul:has(> li > button[data-telemetry-action="shared.list_view.select_comfortable_density"]) {
+  background: light-dark(rgb(255 255 255 / 55%), rgb(0 0 0 / 55%)) !important;
   border: none !important;
 }
 
@@ -488,42 +486,46 @@ body:has(#repo-pulls-dashboard-filter-input) a[data-component="Button"][data-var
   border: none !important;
 }
 
-[class*="listContainer__"] {
-  background: rgb(0 0 0 / 33.3%) !important;
+main:has(:is(#repo-pulls-dashboard-filter-input, #issues-index-filter-input)) {
+  [id$="-list-view-container"][class*="listContainer__"] {
+    background: light-dark(rgb(255 255 255 / 33.3%), rgb(0 0 0 / 33.3%)) !important;
+    border: none !important;
+    border-radius: 6px !important;
+  }
+
+  [id$="-list-view-container"] > [id$="-list-view-metadata"] {
+    background: light-dark(rgb(255 255 255 / 55%), rgb(0 0 0 / 55%)) !important;
+    border: none !important;
+    border-radius: 6px 6px 0 0 !important;
+  }
+}
+
+div[class*="Box_1__"]:has(> div[class*="hasSubmit__"] :is(#repo-pulls-dashboard-filter-input, #issues-index-filter-input)) {
+  background: light-dark(rgb(255 255 255 / 55%), rgb(0 0 0 / 55%)) !important;
   border: none !important;
   border-radius: 6px !important;
+
+  &:focus-within {
+    outline: 2px solid var(--focus-outlineColor, #4493f8) !important;
+    outline-offset: 2px;
+  }
+
+  > div[class*="hasSubmit__"],
+  > button[data-telemetry-action="shared.filter.submit"] {
+    background: transparent !important;
+    border: none !important;
+  }
 }
 
-[class*="listContainer__"] [class*="flexibleHeight__"] {
-  background: rgb(0 0 0 / 55%) !important;
-  border: none !important;
-  border-radius: 6px 6px 0 0 !important;
-}
-
-div[class*="Box_1__"]:has(> div[class*="hasSubmit__"] input#repo-pulls-dashboard-filter-input) {
-  border-radius: 6px !important;
-}
-
-div[class*="Box_1__"]:has(> div[class*="hasSubmit__"] input#repo-pulls-dashboard-filter-input) > div:has(input#repo-pulls-dashboard-filter-input),
-button[data-telemetry-action="shared.filter.submit"] {
-  background: transparent !important;
-  border: none !important;
-}
-
-div[class*="Box_1__"]:has(> div[class*="hasSubmit__"] input#repo-pulls-dashboard-filter-input):focus-within {
-  outline: 2px solid var(--focus-outlineColor, #4493f8) !important;
-  outline-offset: 2px;
-}
-
-ul:has(> li > button[data-telemetry-action="shared.list_view.select_comfortable_density"])::before {
-  background: rgb(38 44 54 / 55%) !important;
+body:has(#repo-pulls-dashboard-filter-input) ul:has(> li > button[data-telemetry-action="shared.list_view.select_comfortable_density"])::before {
+  background: light-dark(rgb(255 255 255 / 55%), rgb(38 44 54 / 55%)) !important;
   border: none !important;
 }
 
 /* gh-actions-runs $ Make the workflow sidebar and run list translucent */
 aside:has(nav[aria-label="Workflows"]),
 [class*="Container__"]:has(> [id$="-list-view-container"] > [id$="-list-view-metadata"] button[data-telemetry-action^="actions.workflow_runs."]) {
-  background: rgb(0 0 0 / 33.3%) !important;
+  background: light-dark(rgb(255 255 255 / 33.3%), rgb(0 0 0 / 33.3%)) !important;
   border: none !important;
 }
 
@@ -536,13 +538,13 @@ aside:has(nav[aria-label="Workflows"]) :is([data-component="Sidebar"], [data-com
 }
 
 [id$="-list-view-metadata"]:has(button[data-telemetry-action^="actions.workflow_runs."]) {
-  background: rgb(0 0 0 / 55%) !important;
+  background: light-dark(rgb(255 255 255 / 55%), rgb(0 0 0 / 55%)) !important;
   border: none !important;
   border-radius: 6px 6px 0 0 !important;
 }
 
 div[class*="Box_1__"]:has(> div[class*="hasSubmit__"] input[placeholder="Search runs"]) {
-  background: rgb(0 0 0 / 55%) !important;
+  background: light-dark(rgb(255 255 255 / 55%), rgb(0 0 0 / 55%)) !important;
   border: none !important;
   border-radius: 6px !important;
 
@@ -559,13 +561,13 @@ div[class*="Box_1__"]:has(> div[class*="hasSubmit__"] input[placeholder="Search 
 }
 
 ul[role="list"][class*="Items__"] > li[class*="ListItem__"]:has(a[href*="/actions/runs/"]):hover {
-  background-color: rgb(0 0 0 / 33.3%) !important;
+  background-color: light-dark(rgb(255 255 255 / 33.3%), rgb(0 0 0 / 33.3%)) !important;
 }
 
 /* gh-projects-list $ Make the repository projects list and sidebar translucent */
-main:has([class*="projectListWrapper__"]) aside[class*="sidebar__"],
+main aside[aria-label="Issues sidebar navigation"],
 main [class*="projectListWrapper__"] {
-  background: rgb(0 0 0 / 33.3%) !important;
+  background: light-dark(rgb(255 255 255 / 33.3%), rgb(0 0 0 / 33.3%)) !important;
   border: none !important;
 }
 
@@ -574,7 +576,7 @@ main [class*="projectListWrapper__"] {
 }
 
 main [class*="projectListWrapper__"] [class*="flexibleHeight__"] {
-  background: rgb(0 0 0 / 55%) !important;
+  background: light-dark(rgb(255 255 255 / 55%), rgb(0 0 0 / 55%)) !important;
   border: none !important;
   border-radius: 6px 6px 0 0 !important;
 }
@@ -582,7 +584,7 @@ main [class*="projectListWrapper__"] [class*="flexibleHeight__"] {
 /* gh-insights-pulse $ Make the activity summary, sidebar and chart translucent */
 main:has([class*="summaryBox__"]) [class*="sidebar__"]:has([data-component="Sidebar"]),
 main [class*="summaryBox__"] {
-  background: rgb(0 0 0 / 33.3%) !important;
+  background: light-dark(rgb(255 255 255 / 33.3%), rgb(0 0 0 / 33.3%)) !important;
   border: none !important;
 }
 
@@ -595,10 +597,10 @@ main:has([class*="summaryBox__"]) [data-component="Sidebar.Footer"] [data-compon
 }
 
 main:has([class*="summaryBox__"]) .highcharts-root .highcharts-background {
-  fill: rgb(0 0 0 / 33.3%) !important;
+  fill: light-dark(rgb(255 255 255 / 33.3%), rgb(0 0 0 / 33.3%)) !important;
 }
 
 button[data-telemetry-action="repo.pulse.open_period_menu"] {
-  background: rgb(0 0 0 / 55%) !important;
+  background: light-dark(rgb(255 255 255 / 55%), rgb(0 0 0 / 55%)) !important;
   border: none !important;
 }
