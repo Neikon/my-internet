@@ -586,13 +586,11 @@ main [class*="summaryBox__"] {
   border: none !important;
 }
 
-main:has([class*="summaryBox__"]) [class*="sidebar__"]
-  :is([data-component="Sidebar"], [data-component="Sidebar.Footer"]) {
+main:has([class*="summaryBox__"]) [class*="sidebar__"] :is([data-component="Sidebar"], [data-component="Sidebar.Footer"]) {
   background: transparent !important;
 }
 
-main:has([class*="summaryBox__"]) [data-component="Sidebar.Footer"]
-  [data-component="Sidebar.Section"]:has([data-component="Sidebar.CollapseButton"]) {
+main:has([class*="summaryBox__"]) [data-component="Sidebar.Footer"] [data-component="Sidebar.Section"]:has([data-component="Sidebar.CollapseButton"]) {
   border-top: none !important;
 }
 
