@@ -583,8 +583,19 @@ main [class*="projectListWrapper__"] [class*="flexibleHeight__"] {
 
 /* gh-insights-pulse $ Make the activity summary, sidebar and chart translucent */
 main:has([class*="summaryBox__"]) [class*="sidebar__"]:has([data-component="Sidebar"]),
-main [class*="summaryBox__"] {
+main [class*="summaryBox__"],
+main:has([class*="summaryBox__"]) .Box:has(> .Box-header > .Box-title) > ul:has(> .Box-row .col-md-3),
+main:has([class*="summaryBox__"]) [class*="ChartCardContainerBordered__"]:has(.highcharts-background) {
   background: light-dark(rgb(255 255 255 / 33.3%), rgb(0 0 0 / 33.3%)) !important;
+  border: none !important;
+}
+
+main:has([class*="summaryBox__"]) .Box:has(> .Box-header > .Box-title) > ul:has(> .Box-row .col-md-3),
+main:has([class*="summaryBox__"]) [class*="ChartCardContainerBordered__"]:has(.highcharts-background) {
+  border-radius: 6px !important;
+}
+
+main:has([class*="summaryBox__"]) .Box:has(> ul > .Box-row .col-md-3) > .Box-header {
   border: none !important;
 }
 
@@ -596,8 +607,8 @@ main:has([class*="summaryBox__"]) [data-component="Sidebar.Footer"] [data-compon
   border-top: none !important;
 }
 
-main:has([class*="summaryBox__"]) .highcharts-root .highcharts-background {
-  fill: light-dark(rgb(255 255 255 / 33.3%), rgb(0 0 0 / 33.3%)) !important;
+main:has([class*="summaryBox__"]) [class*="ChartCardContainerBordered__"] .highcharts-root .highcharts-background {
+  fill: transparent !important;
 }
 
 button[data-telemetry-action="repo.pulse.open_period_menu"] {
