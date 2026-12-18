@@ -413,26 +413,34 @@ body:has(header > .search-expanded) .application-main {
 /* gh-repository-surfaces $ Add transparent hierarchy to repository files */
 [class*="DirectoryContent-module_"][class*="_Box_3"].bgColor-muted,
 [class*="BranchInfoBar-module_"][class*="_BranchInfoBarContainer"],
-[class*="OverviewRepoFiles-module_"][class*="_Box_3"] {
+[class*="OverviewRepoFiles-module_"][class*="_Box_3"],
+[data-testid="branch-info-bar"],
+div.bgColor-muted:has([data-testid="latest-commit"]),
+div:has(> nav[aria-label="Repository files"]),
+header[data-marketing-header] {
   background: rgb(0 0 0 / 55%) !important;
   border: none !important;
 }
 
-[class*="DirectoryContent-module_"][class*="_Box_3"].bgColor-muted {
+[class*="DirectoryContent-module_"][class*="_Box_3"].bgColor-muted,
+div.bgColor-muted:has([data-testid="latest-commit"]) {
   border-radius: 6px 6px 0 0 !important;
 }
 
-table[class*="DirectoryContent-module_"][class*="_OverviewTable"] {
+table[class*="DirectoryContent-module_"][class*="_OverviewTable"],
+table[aria-labelledby="folders-and-files"] {
   border-radius: 0 0 7px 7px !important;
 }
 
-[class*="OverviewRepoFiles-module_"][class*="_Box_1"] {
+[class*="OverviewRepoFiles-module_"][class*="_Box_1"],
+div:has(> div > div > nav[aria-label="Repository files"]) {
   background: rgb(0 0 0 / 33.3%) !important;
   border: none !important;
   border-radius: 6px !important;
 }
 
-[class*="OverviewRepoFiles-module_"][class*="_Box_2"] {
+[class*="OverviewRepoFiles-module_"][class*="_Box_2"],
+div:has(> div > nav[aria-label="Repository files"]) {
   border: none !important;
 }
 
@@ -445,7 +453,10 @@ button[aria-label^="Watch:"],
 [data-testid="star-button"],
 [data-testid="fork-dropdown-button"],
 [data-testid="star-dropdown-button"],
-button[aria-label="Add file"] {
+button[aria-label="Add file"],
+[data-testid="notifications-sign-in-button"],
+button[data-telemetry-action="repo.overview.open_file_search"],
+[data-component="TextInput"]:has(input[aria-label="Go to file"]) {
   background: rgb(0 0 0 / 55%) !important;
   border: none !important;
 }
@@ -453,4 +464,12 @@ button[aria-label="Add file"] {
 button[data-variant="primary"]:has(.octicon-code) {
   background: rgb(35 134 54 / 85%) !important;
   border: none !important;
+}
+
+div:has(> header[data-marketing-header]) {
+  background: transparent !important;
+}
+
+header[data-marketing-header] [class*="bottomBorder__"] {
+  border-bottom: none !important;
 }
