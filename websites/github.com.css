@@ -473,3 +473,49 @@ div:has(> header[data-marketing-header]) {
 header[data-marketing-header] [class*="bottomBorder__"] {
   border-bottom: none !important;
 }
+
+/* gh-pull-request-list $ Add transparent hierarchy to pull requests */
+a[data-component="Button"][href$="/labels"],
+a[data-component="Button"][href$="/milestones"],
+div[class*="Box_1__"]:has(> div[class*="hasSubmit__"] input#repo-pulls-dashboard-filter-input),
+ul:has(> li > button[data-telemetry-action="shared.list_view.select_comfortable_density"]) {
+  background: rgb(0 0 0 / 55%) !important;
+  border: none !important;
+}
+
+body:has(#repo-pulls-dashboard-filter-input) a[data-component="Button"][data-variant="primary"][href$="/compare"] {
+  background: rgb(35 134 54 / 85%) !important;
+  border: none !important;
+}
+
+[class*="listContainer__"] {
+  background: rgb(0 0 0 / 33.3%) !important;
+  border: none !important;
+  border-radius: 6px !important;
+}
+
+[class*="listContainer__"] [class*="flexibleHeight__"] {
+  background: rgb(0 0 0 / 55%) !important;
+  border: none !important;
+  border-radius: 6px 6px 0 0 !important;
+}
+
+div[class*="Box_1__"]:has(> div[class*="hasSubmit__"] input#repo-pulls-dashboard-filter-input) {
+  border-radius: 6px !important;
+}
+
+div[class*="Box_1__"]:has(> div[class*="hasSubmit__"] input#repo-pulls-dashboard-filter-input) > div:has(input#repo-pulls-dashboard-filter-input),
+button[data-telemetry-action="shared.filter.submit"] {
+  background: transparent !important;
+  border: none !important;
+}
+
+div[class*="Box_1__"]:has(> div[class*="hasSubmit__"] input#repo-pulls-dashboard-filter-input):focus-within {
+  outline: 2px solid var(--focus-outlineColor, #4493f8) !important;
+  outline-offset: 2px;
+}
+
+ul:has(> li > button[data-telemetry-action="shared.list_view.select_comfortable_density"])::before {
+  background: rgb(38 44 54 / 55%) !important;
+  border: none !important;
+}
