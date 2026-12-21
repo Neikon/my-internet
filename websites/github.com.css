@@ -451,6 +451,7 @@ button[aria-label^="Unpin "],
 button[aria-label^="Watch:"],
 [data-testid="fork-button"],
 [data-testid="star-button"],
+[data-testid="sponsor-button"],
 [data-testid="fork-dropdown-button"],
 [data-testid="star-dropdown-button"],
 button[aria-label="Add file"],
@@ -475,6 +476,12 @@ header[data-marketing-header] [class*="bottomBorder__"] {
 }
 
 /* gh-pull-request-list $ Add transparent hierarchy to pull requests and issues */
+main aside[aria-label="Pull requests navigation"] {
+  background: light-dark(rgb(255 255 255 / 33.3%), rgb(0 0 0 / 33.3%)) !important;
+  border: none !important;
+  border-radius: 6px !important;
+}
+
 body:has(#repo-pulls-dashboard-filter-input) a[data-component="Button"]:is([href$="/labels"], [href$="/milestones"]),
 body:has(#repo-pulls-dashboard-filter-input) ul:has(> li > button[data-telemetry-action="shared.list_view.select_comfortable_density"]) {
   background: light-dark(rgb(255 255 255 / 55%), rgb(0 0 0 / 55%)) !important;
@@ -507,7 +514,7 @@ div[class*="Box_1__"]:has(> div[class*="hasSubmit__"] :is(#repo-pulls-dashboard-
 
   &:focus-within {
     outline: 2px solid var(--focus-outlineColor, #4493f8) !important;
-    outline-offset: 2px;
+    outline-offset: 2px !important;
   }
 
   > div[class*="hasSubmit__"],
@@ -550,7 +557,7 @@ div[class*="Box_1__"]:has(> div[class*="hasSubmit__"] input[placeholder="Search 
 
   &:focus-within {
     outline: 2px solid var(--focus-outlineColor, #4493f8) !important;
-    outline-offset: 2px;
+    outline-offset: 2px !important;
   }
 
   > div[class*="hasSubmit__"],
@@ -614,4 +621,189 @@ main:has([class*="summaryBox__"]) [class*="ChartCardContainerBordered__"] .highc
 button[data-telemetry-action="repo.pulse.open_period_menu"] {
   background: light-dark(rgb(255 255 255 / 55%), rgb(0 0 0 / 55%)) !important;
   border: none !important;
+}
+
+/* gh-copilot-sessions $ Make the Sessions sidebar, search and list translucent */
+main:has(#session-filter-input) {
+  aside[aria-label="Copilot navigation"],
+  [class*="list__"] [data-component="Blankslate"][class*="listContainer__"] {
+    background: light-dark(rgb(255 255 255 / 33.3%), rgb(0 0 0 / 33.3%)) !important;
+    border: none !important;
+  }
+
+  aside[aria-label="Copilot navigation"] {
+    border-radius: 6px !important;
+  }
+
+  aside[aria-label="Copilot navigation"] :is([data-component="Sidebar"], [data-component="Sidebar.Footer"]) {
+    background: transparent !important;
+  }
+
+  [class*="list__"] [data-component="Blankslate"][class*="listContainer__"] {
+    border-radius: 0 0 6px 6px !important;
+  }
+
+  [class*="list__"] [data-component="Stack"][class*="header__"],
+  div[class*="Box_1__"]:has(> div[class*="hasSubmit__"] #session-filter-input) {
+    background: light-dark(rgb(255 255 255 / 55%), rgb(0 0 0 / 55%)) !important;
+    border: none !important;
+  }
+
+  [class*="list__"] [data-component="Stack"][class*="header__"] {
+    border-radius: 6px 6px 0 0 !important;
+  }
+
+  div[class*="Box_1__"]:has(> div[class*="hasSubmit__"] #session-filter-input) {
+    border-radius: 6px !important;
+
+    &:focus-within {
+      outline: 2px solid var(--focus-outlineColor, #4493f8) !important;
+      outline-offset: 2px !important;
+    }
+
+    > div[class*="hasSubmit__"],
+    > button[data-telemetry-action="shared.filter.submit"] {
+      background: transparent !important;
+      border: none !important;
+    }
+  }
+}
+
+/* gh-discussions $ Make discussion controls and spotlight cards translucent */
+main:has(#discussions-search-combobox) {
+  aside[aria-label="Discussion categories"] {
+    background: light-dark(rgb(255 255 255 / 33.3%), rgb(0 0 0 / 33.3%)) !important;
+    border: none !important;
+    border-radius: 6px !important;
+
+    :is([data-component="Sidebar"], [data-component="Sidebar.Footer"]) {
+      background: transparent !important;
+    }
+  }
+
+  .QueryBuilder-StyledInput:has(#discussions-search-combobox) {
+    background: light-dark(rgb(255 255 255 / 55%), rgb(0 0 0 / 55%)) !important;
+    border: none !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+
+    &:focus-within {
+      outline: 2px solid var(--focus-outlineColor, #4493f8) !important;
+      outline-offset: 2px !important;
+    }
+
+    #discussions-search-combobox {
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+  }
+
+  a.Button--primary[href*="/discussions/new"] {
+    background: rgb(35 134 54 / 85%) !important;
+    border: none !important;
+  }
+
+  .discussion-spotlight-container {
+    position: relative !important;
+    isolation: isolate !important;
+    border: none !important;
+    border-radius: 6px !important;
+    background-size: 0 0 !important;
+
+    /* Paint the original gradient on its own layer so the text stays opaque. */
+    &::before {
+      content: "" !important;
+      position: absolute !important;
+      inset: 0 !important;
+      z-index: -1 !important;
+      pointer-events: none !important;
+      border-radius: inherit !important;
+      background-image: inherit !important;
+      opacity: 0.55 !important;
+    }
+  }
+}
+
+/* gh-notification-filters $ Make the notification filter tabs translucent */
+ul.SegmentedControl[aria-label="Notification filters"] {
+  background: light-dark(rgb(255 255 255 / 55%), rgb(0 0 0 / 55%)) !important;
+  border: none !important;
+
+  > .SegmentedControl-item {
+    border-color: transparent !important;
+
+    > button {
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    &:not(.SegmentedControl-item--selected):hover {
+      background-color: light-dark(rgb(0 0 0 / 9%), rgb(255 255 255 / 9%)) !important;
+    }
+  }
+
+  > .SegmentedControl-item--selected {
+    background: light-dark(rgb(255 255 255 / 55%), rgb(38 44 54 / 55%)) !important;
+  }
+}
+
+/* gh-pull-request-review $ Make the pull request overview and conversation translucent */
+body:has([data-testid="diff-comparison-viewer-sticky-header-slot"]) {
+  [data-testid="diff-comparison-viewer-sticky-header-slot"],
+  [class*="MiniStatusGrid__"] [data-testid="mini-status"],
+  [class*="floatingReactionsContainer__"] > :is([class*="card__"], article) > [class*="header__"],
+  [class*="writeWrapper__"]:has(textarea[aria-label="Markdown value"]) [class*="header__"],
+  ul[data-component="SegmentedControl"][aria-label="Comments view mode"],
+  button[data-variant="default"]:is(
+      [data-telemetry-action="pull_requests.merge.view_status"],
+      [data-telemetry-action="pull_requests.comments.toggle_panel"],
+      [data-telemetry-action="pull_requests.copilot.toggle_panel"],
+      [data-telemetry-action="pull_requests.side_panel.toggle"],
+      [data-telemetry-action="pull_requests.notifications.subscribe"],
+      [data-telemetry-action="pull_requests.notifications.unsubscribe"],
+      [data-telemetry-action="pull_requests.comments.open_filter"],
+      [data-telemetry-action="pull_requests.comments.open_sort"],
+      [data-telemetry-action="pull_requests.lifecycle.close"],
+      [aria-label="Code"]
+    ),
+  [data-testid="for-you-item-row"] a[data-variant="default"][href*="/changes/"] {
+    background: light-dark(rgb(255 255 255 / 55%), rgb(0 0 0 / 55%)) !important;
+    border: none !important;
+  }
+
+  [class*="floatingReactionsContainer__"] > [class*="card__"]:has(> [class*="header__"]),
+  [class*="floatingReactionsContainer__"] > article:has(> [class*="body__"]),
+  [class*="writeWrapper__"]:has(textarea[aria-label="Markdown value"]),
+  [data-testid="for-you-item-row"] > [class*="WithActions__"] {
+    background: light-dark(rgb(255 255 255 / 33.3%), rgb(0 0 0 / 33.3%)) !important;
+    border: none !important;
+    border-radius: 6px !important;
+  }
+
+  [class*="floatingReactionsContainer__"] > [class*="card__"] > [class*="header__"],
+  [class*="floatingReactionsContainer__"] > article:has(> [class*="body__"]) > [class*="header__"],
+  [class*="writeWrapper__"]:has(textarea[aria-label="Markdown value"]) [class*="header__"] {
+    border-radius: 6px 6px 0 0 !important;
+  }
+
+  [data-testid="diff-comparison-viewer-sticky-header-bar"],
+  [class*="floatingReactionsContainer__"] > article > [class*="body__"] {
+    background: transparent !important;
+    border: none !important;
+  }
+
+  [class*="MiniStatusGrid__"]:has([data-testid="mini-status"]),
+  [class*="CondensedForYouContainer__"]:has([data-testid="for-you-item-row"]) {
+    border: none !important;
+  }
+
+  ul[data-component="SegmentedControl"][aria-label="Comments view mode"]::before {
+    background: light-dark(rgb(255 255 255 / 55%), rgb(38 44 54 / 55%)) !important;
+    border: none !important;
+  }
+
+  [class*="writeWrapper__"]:has(textarea[aria-label="Markdown value"]):focus-within {
+    outline: 2px solid var(--focus-outlineColor, #4493f8) !important;
+    outline-offset: 2px !important;
+  }
 }
